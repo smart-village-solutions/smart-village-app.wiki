@@ -9,4 +9,4 @@ Ausnahme hiervon ist (vorerst) der JSON2GraphQL Converter. Dieser reicht die Anf
 
 ## Schritt 4 Authorization Code und Speicherung des Refresh Tokens in dem Service
 
-## Schritt 4 Hole Access Token und sende Anfrage
+## Schritt 4 Lade Access Token und sende Anfrage an MainAppServer (oder JSON2GraphQL Converter)
