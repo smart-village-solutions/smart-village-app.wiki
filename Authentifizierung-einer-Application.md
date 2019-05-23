@@ -29,7 +29,16 @@ MainServer über die Übersicht aller Applicationen `/oauth/applications` zu der
 
 ## Schritt 4 Authorization Code und Speicherung des Refresh Tokens in dem Service
 Aus Schritt 3 folgt das ein Request an die zuvor definierte Redirect URI gesendet wird. Dieser Request enthält einen Parameter `code` der OAuth-typisch den `authorization_code` beinhaltet. Bei externen Aplikationen kann dann dieser Code einmalig verwendet werden um sich ein `refresh_token`und ein `access_token` zu laden wie bei einem regulären OAuth Verfahren. 
-Hier wird nun näher beschrieben, wie dieses Verfahren in den smart-village Service Apps abgebildet ist, und was hierbei eventuell zu beachten ist.
+Hier wird nun näher beschrieben, wie dieses Verfahren in den smart-village Service Apps abgebildet ist, und was hierbei eventuell zu beachten ist. Hier am Beispiel des RSS-Importers (https://rss-importer.bad-belzig.smart-village.app/)
+
+In den Service-Rails-Apps gibt es jeweils einen Controller `oauth_controller` mit einer Action `confirm_access`.
+Dieser ist über die Route "oauth/confirm_access" erreichbar und erwartet entweder einen :get oder einen :post request.
+
+In diesem Controller wird der Auth-Prozess initial gestartet mit `Authentication.new.load_access_tokens(code: params[:code], grant_type: "authorization_code")`
+
+in diesem Auth-Prozess wird eine Anfrage an den AuthServer gesendet. Die URL des Auth-Servers ist konfiguriert in den Credentials `rails credentials:edit --envirnonment production` und sollte auf "https://server.bad-belzig.smart-village.app/" gesetzt sein.
+
+
 
 ## Schritt 5 Lade Access Token und laden des DataProvider
 
