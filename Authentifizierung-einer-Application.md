@@ -3,10 +3,25 @@ Ausnahme hiervon ist (vorerst) der JSON2GraphQL Converter. Dieser reicht die Anf
 
 ## Schritt 1 - Anmeldung am MainAppServer (https://server.bad-belzig.smart-village.app/)
 Neue Zugangsdaten zum MainAppServer werden vergeben über support@smart-village.app.
+
 Die Zugangsdaten des initialen Admin-Accounts sind in den Credentials verschlüsselt gespeichert.
+
+`rails credentials:edit`
+
 Der Schlüssel für die Credentials befindet sich in 1Password
 
+Mit den Userdaten meldet man sich dann unter https://server.bad-belzig.smart-village.app/users/sign_in an
+
 ## Schritt 2 - Anlegen einer Application (https://server.bad-belzig.smart-village.app/)
+Auf der Seite https://server.bad-belzig.smart-village.app/oauth/applications sind alle Applikationen für diesen User aufgelistet. Über den Button "New Application" wird eine neue App angelegt.
+
+Auszufüllen sind hier der **Name**, der eine eindeutige Bezeichnung der verwendeten App darstellen sollte und **Redirect URI**.
+Redirect URI ist hier die Webadresse auf die bei einer Autorisierung der App weitergeleitet werden soll.
+Im Falle der eigenen Converter ist dies ein Endpunkt unter `oauth/confirm_access`.
+Also Beispielsweise https://tmb.bad-belzig.smart-village.app/oauth/confirm_access
+
+An diese Adresse wird dann als URL-Parameter `code` ein OAuth `authorization_code` gesendet.
+
 
 ## Schritt 3 - Autorisieren der Application (https://server.bad-belzig.smart-village.app/)
 
@@ -17,4 +32,3 @@ Der Schlüssel für die Credentials befindet sich in 1Password
 ## Schritt 6 Sende eine Anfrage an MainAppServer mit DataProvider (oder JSON2GraphQL Converter)
 
 ## Wiederholung der Schritte 5 und 6 gemäß Oauth2 Spezifikation
-
