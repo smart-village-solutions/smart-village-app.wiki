@@ -28,6 +28,8 @@ Um eine zuvor angelegte Application freizugeben muss diese autorisiert werden. H
 MainServer über die Übersicht aller Applicationen `/oauth/applications` zu der Url einer einzelnen Application (bsp.: https://server.bad-belzig.smart-village.app/oauth/applications/1) und klickt unten auf den Button **Authorize**
 
 ## Schritt 4 Authorization Code und Speicherung des Refresh Tokens in dem Service
+Aus Schritt 3 folgt das ein Request an die zuvor definierte Redirect URI gesendet wird. Dieser Request enthält einen Parameter `code` der OAuth-typisch den `authorization_code` beinhaltet. Bei externen Aplikationen kann dann dieser Code einmalig verwendet werden um sich ein `refresh_token`und ein `access_token` zu laden wie bei einem regulären OAuth Verfahren. 
+Hier wird nun näher beschrieben, wie dieses Verfahren in den smart-village Service Apps abgebildet ist, und was hierbei eventuell zu beachten ist.
 
 ## Schritt 5 Lade Access Token und laden des DataProvider
 
