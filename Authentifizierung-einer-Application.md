@@ -68,3 +68,4 @@ Ein Muster dafür ist hier zu finden: `Importer.new.load_user_data`
 Anschließend können die Daten an den MainServer gesendet werden. Ein Muster hierzu ist hier zu sehen: `Importer.new.send_json_to_server`
 
 ## Wiederholung der Schritte 5 und 6 gemäß Oauth2 Spezifikation
+Um weitere Daten an den Server zu schicken müssen nun lediglich die Schritte 5 und 6 in der App wiederholt werden
