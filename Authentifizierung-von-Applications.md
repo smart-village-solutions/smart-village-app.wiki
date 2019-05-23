@@ -9,4 +9,10 @@ Ausnahme hiervon ist (vorerst) der JSON2GraphQL Converter. Dieser reicht die Anf
 
 ## Schritt 4 Authorization Code und Speicherung des Refresh Tokens in dem Service
 
-## Schritt 4 Lade Access Token und sende Anfrage an MainAppServer (oder JSON2GraphQL Converter)
+## Schritt 5 Lade Access Token und laden des DataProvider
+
+## Schritt 6 Sende eine Anfrage an MainAppServer mit DataProvider (oder JSON2GraphQL Converter)
+
+## Wiederholung der Schritte 5 und 6 gemäß Oauth2 Spezifikation
+
+
