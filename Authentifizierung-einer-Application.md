@@ -55,6 +55,16 @@ In diesem Auth-Prozess wird eine Anfrage an den AuthServer gesendet. Die URL des
 
 ## Schritt 5 Lade Access Token und laden des DataProvider
 
+Durch das Starten des Auth-Prozesses in Schritt 4 mit `Authentication.new.load_access_tokens()` wird ein `access_token` und ein `refresh_token` vom Auth-Server geladen. Der `refresh_token` wird immer zuerst verwendet um sich wieder einen frischen `access_token` vom Server zu laden. Der eigentliche Request an den Server erfolgt anschließend immer mit dem `access_token` der eine Gültigkeit von ca. 10 Minuten besitzt.
+
+Die Hilfsmethode `Authentication.new.access_token` übernimmt diese Funktion und liefert immer einen gültigen `access_token` zurück.
+
+Zusätzlich zu dem AuthHeader soll bei jeder Übermittlung an den MainServer ein DataProvider mitgesendet werden.
+Die Daten dazu werden im MainServer verwaltet und können über den Endpunkt "/data_provider" abgerufen werden.
+Ein Muster dafür ist hier zu finden: `Importer.new.load_user_data`
+
 ## Schritt 6 Sende eine Anfrage an MainAppServer mit DataProvider (oder JSON2GraphQL Converter)
+
+Anschließend können die Daten an den MainServer gesendet werden. Ein Muster hierzu ist hier zu sehen: `Importer.new.send_json_to_server`
 
 ## Wiederholung der Schritte 5 und 6 gemäß Oauth2 Spezifikation
