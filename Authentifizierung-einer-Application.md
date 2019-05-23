@@ -24,26 +24,33 @@ An diese Adresse wird dann später als URL-Parameter `code` ein OAuth `authoriza
 
 Nach dem Speichern der Application gelangt man auf eine Detailseite dieser Application. Hier sind 2 Informationen zu finden: **Application UID** und **Secret**
 
-Diese beiden Werte sind für das Mapping der eigenen Application zum MainServer notwendig und sollten in der eigenen App gespeichert werden. In dem Fall der Smart-Village-Service-Apps werden diese Daten in den rails Credentials gespeichert `rails credentials:edit --envirnonment production`
+Diese beiden Werte sind für das Mapping der eigenen Application zum MainServer notwendig und sollten in der eigenen App gespeichert werden. In dem Fall der Smart-Village-Service-Apps werden diese Daten in den Rails Credentials gespeichert `rails credentials:edit --envirnonment production`
 
 ## Schritt 3 - Autorisieren der Application (https://server.bad-belzig.smart-village.app/)
 
-Um eine zuvor angelegte Application freizugeben muss diese autorisiert werden. Hierzu geht man auf dem 
-MainServer über die Übersicht aller Applicationen `/oauth/applications` zu der Url einer einzelnen Application (bsp.: https://server.bad-belzig.smart-village.app/oauth/applications/1) und klickt unten auf den Button **Authorize**
+Um eine zuvor angelegte Application freizugeben muss diese autorisiert werden. 
+
+Voraussetzung hierfür ist, das an der ZielURL ein Service lauscht, der den OAuth Prozess dann fortsetzen kann!
+
+Hierzu geht man auf dem MainServer über die Übersicht aller Applicationen `/oauth/applications` zu der Url einer einzelnen Application (bsp.: https://server.bad-belzig.smart-village.app/oauth/applications/1) und klickt unten auf den Button **Authorize**
 
 ## Schritt 4 Authorization Code und Speicherung des Refresh Tokens in dem Service
-Aus Schritt 3 folgt das ein Request an die zuvor definierte Redirect URI gesendet wird. Dieser Request enthält einen Parameter `code` der OAuth-typisch den `authorization_code` beinhaltet. Bei externen Aplikationen kann dann dieser Code einmalig verwendet werden um sich ein `refresh_token`und ein `access_token` zu laden wie bei einem regulären OAuth Verfahren. 
-Hier wird nun näher beschrieben, wie dieses Verfahren in den smart-village Service Apps abgebildet ist, und was hierbei eventuell zu beachten ist. Hier am Beispiel des RSS-Importers (https://rss-importer.bad-belzig.smart-village.app/)
+Aus Schritt 3 folgt, dass ein Request an die zuvor definierte Redirect URI gesendet wird. Dieser Request enthält einen Parameter `code` der OAuth-typisch den `authorization_code` beinhaltet. Bei externen Aplikationen kann dann dieser Code einmalig verwendet werden um sich ein `refresh_token`und ein `access_token` zu laden wie bei einem regulären OAuth Verfahren. 
+
+Hier wird nun näher beschrieben, wie dieses Verfahren in den Smart-Village-Service-Apps abgebildet ist, und was hierbei eventuell zu beachten ist. Hier am Beispiel des RSS-Importers (https://rss-importer.bad-belzig.smart-village.app/)
 
 In den Service-Rails-Apps gibt es zur Zeit eine einzige Stelle in denen Zugangsdaten gespeichert werden, da bisher jede Service-App nur genau zu einem MainServer kommuniziert. 
 
-In den Service-Rails-Apps gibt es jeweils einen Controller `oauth_controller` mit einer Action `confirm_access`.
+Die beim Anlegen der Application erhaltenen Informationen aus Schritt 2 müssen in den Credentials der App gespeichert werden: `rails credentials:edit --envirnonment production`
+
+hier gibt es 2 Einträge `auth_server[:key]` und `auth_server[:secret]` die entsprechend mit `Application UID` und `Secret` der Main-Server Application gesetzt sein müssen.
+
+In den Service-Rails-Apps gibt es zusätzlich einen Controller `oauth_controller` mit einer Action `confirm_access`.
 Dieser ist über die Route "oauth/confirm_access" erreichbar und erwartet entweder einen :get oder einen :post request.
 
 In diesem Controller wird der Auth-Prozess initial gestartet mit `Authentication.new.load_access_tokens(code: params[:code], grant_type: "authorization_code")`
 
-in diesem Auth-Prozess wird eine Anfrage an den AuthServer gesendet. Die URL des Auth-Servers ist konfiguriert in den Credentials `rails credentials:edit --envirnonment production` und sollte auf "https://server.bad-belzig.smart-village.app/" gesetzt sein.
-
+In diesem Auth-Prozess wird eine Anfrage an den AuthServer gesendet. Die URL des Auth-Servers ist ebefalls konfiguriert in den Credentials `rails credentials:edit --envirnonment production` und sollte auf "https://server.bad-belzig.smart-village.app/" gesetzt sein.
 
 
 ## Schritt 5 Lade Access Token und laden des DataProvider
