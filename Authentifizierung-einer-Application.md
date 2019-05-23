@@ -22,8 +22,10 @@ Also Beispielsweise https://tmb.bad-belzig.smart-village.app/oauth/confirm_acces
 
 An diese Adresse wird dann als URL-Parameter `code` ein OAuth `authorization_code` gesendet.
 
-
 ## Schritt 3 - Autorisieren der Application (https://server.bad-belzig.smart-village.app/)
+
+Um eine zuvor angelegte Application freizugeben muss diese autorisiert werden. Hierzu geht man auf dem 
+MainServer über die Übersicht aller Applicationen `/oauth/applications` zu der Url einer einzelnen Application (bsp.: https://server.bad-belzig.smart-village.app/oauth/applications/1) und klickt unten auf den Button **Authorize**
 
 ## Schritt 4 Authorization Code und Speicherung des Refresh Tokens in dem Service
 
