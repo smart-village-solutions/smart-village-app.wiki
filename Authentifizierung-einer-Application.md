@@ -23,7 +23,8 @@ Also Beispielsweise https://tmb.bad-belzig.smart-village.app/oauth/confirm_acces
 An diese Adresse wird dann später als URL-Parameter `code` ein OAuth `authorization_code` gesendet.
 
 Nach dem Speichern der Application gelangt man auf eine Detailseite dieser Application. Hier sind 2 Informationen zu finden: **Application UID** und **Secret**
-Diese beiden Werte sind für das Mapping der eigenen Application zum MainServer notwendig und sollten in der eigenen App gespeichert werden. In dem Fall der Smart-Village-Service-Apps werden diese Daten in den rails Credentials gespeichert ``
+
+Diese beiden Werte sind für das Mapping der eigenen Application zum MainServer notwendig und sollten in der eigenen App gespeichert werden. In dem Fall der Smart-Village-Service-Apps werden diese Daten in den rails Credentials gespeichert `rails credentials:edit --envirnonment production`
 
 ## Schritt 3 - Autorisieren der Application (https://server.bad-belzig.smart-village.app/)
 
