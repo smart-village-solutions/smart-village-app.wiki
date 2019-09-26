@@ -25,4 +25,4 @@ Alle Services haben jeweils ein eigenes Repository:
 
 Jeder Service kommuniziert per API mit anderen Diensten oder direkt mit dem MainServer.
 Zur Authentifizierung dient ein Oauth2-Service der im MainServer integriert ist. Applicationen, Benutzeraccounts und Rechte werden dort zentral verwaltet. Ein weiterer Service muss sich zuerst am MainServer registrieren [Authentifizierung-einer-Application](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application).
-![Admin-UI](wiki_src/Main-User-UI.png)
+![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
