@@ -13,3 +13,15 @@ Dazu kommen weitere Services als direkte oder indirekte Datenlieferanten:
 * weitere, speziell zugeschnittene Converter für externe Datenlieferanten
 
 ![Services Schema](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/image.png)
+
+Alle Services haben jeweils ein eigenes Repository:
+- [Mobile App](https://github.com/ikuseiGmbH/smart-village-app-app)
+- [Main-Server](https://github.com/ikuseiGmbH/smart-village-app-mainserver)
+- [JSON to GraphQL Converter](https://github.com/ikuseiGmbH/smart-village-app-converter-json2graphql)
+- [CMS](https://github.com/ikuseiGmbH/smart-village-api-cms)
+- [TMB Converter](https://github.com/ikuseiGmbH/smart-village-app-converter-xml2json)
+- [RSS-Importer](https://github.com/ikuseiGmbH/smart-village-app-rss-importer)
+- [MAZ Converter](https://github.com/ikuseiGmbH/smart-village-app-maz-converter)
+
+Jeder Service kommuniziert per API mit anderen Diensten oder direkt mit dem MainServer.
+Zur Authentifizierung dient ein Oauth2-Service der im MainServer integriert ist. Applications, User und Rechte werden dort zentral verwaltet. Ein weiterer Service muss sich zuerst am MainServer registrieren [Authentifizierung-einer-Application](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application).
