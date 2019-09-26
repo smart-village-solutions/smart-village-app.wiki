@@ -2,7 +2,7 @@
 - [Setup](https://github.com/ikuseiGmbH/smart-village-app/wiki/Setup)
 - [Authentifizierung](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application)
 
-# Wiki Seiten der Services
+## Wiki Seiten der Services
 - [Mobile App](https://github.com/ikuseiGmbH/smart-village-app-app/wiki)
 - [Main-Server](https://github.com/ikuseiGmbH/smart-village-app-mainserver/wiki)
 - [JSON to GraphQL Converter](https://github.com/ikuseiGmbH/smart-village-app-converter-json2graphql/wiki)
