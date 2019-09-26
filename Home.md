@@ -6,4 +6,7 @@ Hauptbestandteile sind 2 Bausteine:
 * ein zentraler Server, der Daten über eine API Empfangen und Senden kann ([smart-village-app-mainserver](https://github.com/ikuseiGmbH/smart-village-app-mainserver))
 * eine ReactNative App für iOS und Android für die Darstellung der Daten ([Smart-village-app-app](https://github.com/ikuseiGmbH/smart-village-app-app))
 
+Dazu kommen weitere Services als direkte oder indirekte Datenlieferanten:
++ 
+
 ![Services Schema](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/image.png)
