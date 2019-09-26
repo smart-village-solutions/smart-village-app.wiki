@@ -6,7 +6,7 @@
 
 
 ## Wiki-Seiten der Services
-- [Übersicht](https://github.com/ikuseiGmbH/smart-village-app/wiki/Home)
+- [Übersicht aller Services](https://github.com/ikuseiGmbH/smart-village-app/wiki/Home)
 - [Mobile App](https://github.com/ikuseiGmbH/smart-village-app-app/wiki)
 - [Main-Server](https://github.com/ikuseiGmbH/smart-village-app-mainserver/wiki)
 - [JSON to GraphQL Converter](https://github.com/ikuseiGmbH/smart-village-app-converter-json2graphql/wiki)
