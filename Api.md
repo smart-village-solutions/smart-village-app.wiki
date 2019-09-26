@@ -2,11 +2,10 @@ Die Zentrale APi ist ein [GraphQL-Server](https://graphql.org). Über diese APi 
 
 In der hier laufenden Installation für Bad-Belzig ist der GraphQl Server beispielsweise erreichbar unter `https://server.bad-belzig.smart-village.app/graphql`
 
+![GraphQL Call](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/grqphql.png)
+
 Das GraphQL Schema ist hier zu finden:
 - https://server.bad-belzig.smart-village.app/schema.json
 - https://server.bad-belzig.smart-village.app/schema.graphql
 
 ![GraphQL Call](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/graphql-schema-png.png)
-
-![GraphQL Call](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/grqphql.png)
-
