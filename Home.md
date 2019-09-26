@@ -7,6 +7,9 @@ Hauptbestandteile sind 2 Bausteine:
 * eine ReactNative App für iOS und Android für die Darstellung der Daten ([Smart-village-app-app](https://github.com/ikuseiGmbH/smart-village-app-app))
 
 Dazu kommen weitere Services als direkte oder indirekte Datenlieferanten:
-+ 
+* ein CMS, Content Management System, zur direkten Eingabe von Inhalten
+* ein RSS Converter, der einen beliebigen RSS Feed als Datenquelle nimmt und in einen News-Feed für den MainServer übersetzt
+* einen JSON-Api-Server, der eine Alternative zur GraphQl-Api bereitstellt.
+* weitere, speziell zugeschnittene Converter für externe Datenlieferanten
 
 ![Services Schema](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/image.png)
