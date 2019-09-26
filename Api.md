@@ -5,3 +5,8 @@ In der hier laufenden Installation für Bad-Belzig ist der GraphQl Server beispi
 Das GraphQL Schema ist hier zu finden:
 - https://server.bad-belzig.smart-village.app/schema.json
 - https://server.bad-belzig.smart-village.app/schema.graphql
+
+![GraphQL Call](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/graphql-schema-png.png)
+
+![GraphQL Call](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/grqphql.png)
+
