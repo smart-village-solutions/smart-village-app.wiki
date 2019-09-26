@@ -1,1 +1,1 @@
-SmartVillage
+SmartVillage - ikusei GmbH - 030 755 66 75 20 - smartvillage@ikusei.de
