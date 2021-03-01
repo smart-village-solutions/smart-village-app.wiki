@@ -180,7 +180,7 @@ mutation{
 mutation{
   createGenericItem(
     title: // Bezeichnung der Baustelle
-    genericType: "constructionSite"
+    genericType: "ConstructionSite"
     externalId: String 
     categories: [category]
     payload: {
