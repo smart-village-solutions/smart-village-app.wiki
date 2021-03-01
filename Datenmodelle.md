@@ -37,7 +37,7 @@ mutation{
       dateEnd: String // Ablaufdatum der Anzeige im Format "dd.mm.JJJJ", Pflicht     
     ]
     publicationDate: String // VÖ-Datum der Anzeige im Format "dd.mm.JJJJ", Pflicht, Default ist = CreatedAt
-    companies {
+    companies [{ // im CMS nur einmal
       name: String
       address: {
         street: String
@@ -53,11 +53,51 @@ mutation{
           url: String
           description: String
         }
-      }
+      }]
     }    
   ){
-    id, 
-    ...
+    id 
+    createdAt
+    updatedAt
+    title
+    genericType
+    externalId
+    payload {
+      employmentType
+    }
+    contentBlocks {
+      body
+    }
+    mediaContents {
+      captionText
+      contentType
+      copyright
+      sourceURL {
+        url
+      }
+    }
+    dates {
+      dateEnd
+    }
+    publicationDate
+    companies {
+      name
+      address {
+        street
+        zip
+        city
+      }
+      contact {
+        firstName
+        lastName
+        phone
+        email
+        webUrls {
+          url
+          description
+        }
+      }
+    }
   }
 }
 ```
