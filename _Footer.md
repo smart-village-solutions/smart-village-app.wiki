@@ -1,1 +1,1 @@
-SmartVillage - [smart-village.app](https://smart-village.app) - ikusei GmbH - 030 755 66 75 20 - smartvillage@ikusei.de
+Smart Village App - [smart-village.app](https://smart-village.app) - Smart Village Solutions SVS GmbH - 033841 63969 0 - info@smart-village.solutions
