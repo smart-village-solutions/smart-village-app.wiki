@@ -31,13 +31,13 @@ mutation{
     ]
     mediaContents: [{
       captionText: // Alt-Text
-      contentType: "Image"
+      contentType: "image"
       copyright: String
       sourceURL: [
         url: String // Pfad des Bildes
       },{
       captionText: // Alt-Text
-      contentType: "Logo"
+      contentType: "logo"
       copyright: String
       sourceURL: [
         url: String // Pfad des Bildes
@@ -135,13 +135,13 @@ mutation{
     ]
     mediaContents: [{
       captionText: // Alt-Text
-      contentType: "Image"
+      contentType: "image"
       copyright: String
       sourceURL: [
         url: String // Pfad des Bildes
       },{
       captionText: // Alt-Text
-      contentType: "Logo"
+      contentType: "logo"
       copyright: String
       sourceURL: [
         url: String // Pfad des Bildes
@@ -232,7 +232,7 @@ mutation{
     }
     mediaContents: [{
       captionText: // Alt-Text
-      contentType: "Image"
+      contentType: "image"
       copyright: String
       sourceURL: [
         url: String // Pfad des Bildes
