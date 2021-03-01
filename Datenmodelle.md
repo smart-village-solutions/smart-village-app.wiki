@@ -7,15 +7,17 @@
 
 ## Stellenanzeigen/Jobs
 
-`mutation{`
-  `createJob(`
-    `title`
+```
+mutation{
+  createJob(
+    title
     
-  `){`
-    `id, `
-    `...`
-  `}`
-`}`
+  ){
+    id, 
+    ...
+  }
+}
+```
 
 ## (Werbliche) Angebote
 ## Baustellen
