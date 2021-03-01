@@ -16,6 +16,16 @@ mutation{
     payload: {
       employmentType: String // Art der Anstellung, z.B. Vollzeit, Teilzeit, Remote, Ausbildung
     }
+    contacts: [{
+      firstName: String
+      lastName: String
+      phone: String
+      email: String
+      webUrls: {
+        url: String
+        description: String
+      }
+    }]
     contentBlocks: [
       body: String // Text der Stellenanzeige in HTML
     ]
@@ -64,6 +74,16 @@ mutation{
     externalId
     payload {
       employmentType
+    }
+    contacts {
+      firstName
+      lastName
+      phone
+      email
+      webUrls {
+        url
+        description
+      }
     }
     contentBlocks {
       body
@@ -138,6 +158,16 @@ mutation{
         zip: String
         city: String
       }
+      contact: {
+        firstName: String
+        lastName: String
+        phone: String
+        email: String
+        webUrls: {
+          url: String
+          description: String
+        }
+      }
     }]
   ){
     id 
@@ -167,6 +197,16 @@ mutation{
         street
         zip
         city
+      }
+      contact {
+        firstName
+        lastName
+        phone
+        email
+        webUrls {
+          url
+          description
+        }
       }
     }
   }
@@ -202,7 +242,7 @@ mutation{
       dateStart: String // Startdatum der Baustelle im Format "dd.mm.JJJJ HH:mm:ss", Pflicht
       dateEnd: String // Ablaufdatum der Baustelle im Format "dd.mm.JJJJ HH:mm:ss", Pflicht     
     ]
-    address: {
+    addresses: {
       street: String
       zip: String
       city: String
