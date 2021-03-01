@@ -9,9 +9,52 @@
 
 ```
 mutation{
-  createJob(
-    title
-    
+  createGenericItem(
+    title: // Bezeichnung des Jobs
+    genericType: "Job"
+    externalId: String 
+    payload: {
+      employmentType: String // Art der Anstellung, z.B. Vollzeit, Teilzeit, Remote, Ausbildung
+    }
+    contentBlocks: [
+      body: String // Text der Stellenanzeige in HTML
+    ]
+    mediaContents: [{
+      captionText: // Alt-Text
+      contentType: "Image"
+      copyright: String
+      sourceURL: [
+        url: String // Pfad des Bildes
+      },{
+      captionText: // Alt-Text
+      contentType: "Logo"
+      copyright: String
+      sourceURL: [
+        url: String // Pfad des Bildes
+      }]
+    ]
+    dates: [
+      dateEnd: String // Ablaufdatum der Anzeige im Format "dd.mm.JJJJ", Pflicht     
+    ]
+    publicationDate: String // VÖ-Datum der Anzeige im Format "dd.mm.JJJJ", Pflicht, Default ist = CreatedAt
+    companies {
+      name: String
+      address: {
+        street: String
+        zip: String
+        city: String
+      }
+      contact: {
+        firstName: String
+        lastName: String
+        phone: String
+        email: String
+        webUrls: {
+          url: String
+          description: String
+        }
+      }
+    }    
   ){
     id, 
     ...
