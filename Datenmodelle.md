@@ -17,10 +17,12 @@ mutation{
       employmentType: String // Art der Anstellung, z.B. Vollzeit, Teilzeit, Remote, Ausbildung
     }
     contacts: [{
+      id: ID
       firstName: String
       lastName: String
       phone: String
       email: String
+      fax: String
       webUrls: {
         url: String
         description: String
@@ -76,10 +78,12 @@ mutation{
       employmentType
     }
     contacts {
+      id
       firstName
       lastName
       phone
       email
+      fax
       webUrls {
         url
         description
@@ -159,10 +163,12 @@ mutation{
         city: String
       }
       contact: {
+        id: ID
         firstName: String
         lastName: String
         phone: String
         email: String
+        fax: String
         webUrls: {
           url: String
           description: String
@@ -199,10 +205,12 @@ mutation{
         city
       }
       contact {
+        id
         firstName
         lastName
         phone
         email
+        fax
         webUrls {
           url
           description
