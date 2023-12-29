@@ -1,10 +1,10 @@
-## Menü
-- [Startseite](https://github.com/ikuseiGmbH/smart-village-app/wiki/Home)
+## Menu 
+- [Homepage](https://github.com/ikuseiGmbH/smart-village-app/wiki/Home)
 - [Setup](https://github.com/ikuseiGmbH/smart-village-app/wiki/Setup)
-- [Authentifizierung](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application)
+- [Authentication](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application)
 - [API](https://github.com/ikuseiGmbH/smart-village-app/wiki/Api)
 
-## Wiki-Seiten der Services
+## Wiki Pages of the Services
 - [Mobile App](https://github.com/ikuseiGmbH/smart-village-app-app/wiki)
 - [Main-Server](https://github.com/ikuseiGmbH/smart-village-app-mainserver/wiki)
 - [JSON to GraphQL Converter](https://github.com/ikuseiGmbH/smart-village-app-converter-json2graphql/wiki)

@@ -1,20 +1,20 @@
-Willkommen bei der Smart Village App!
+Welcome to the Smart Village App!
 
-Die Smart Village App ist eine Open-Source-App für ländliche Kommunen. Sie entsteht in der Brandenburger Smart-Village Modellkommune Bad Belzig, wird im Anschluss aber allen Kommunen (nicht nur in Brandenburg) als Open-Source-Lösung zu Verfügung stehen.
+The Smart Village App is an open-source application for rural communities. It is being developed in the Brandenburg Smart Village model community of Bad Belzig and will subsequently be available as an open-source solution to all communities (not only in Brandenburg).
 
-Hauptbestandteile sind 2 Bausteine:
-* ein zentraler Server, der Daten über eine API Empfangen und Senden kann ([smart-village-app-mainserver](https://github.com/ikuseiGmbH/smart-village-app-mainserver))
-* eine ReactNative App für iOS und Android für die Darstellung der Daten ([Smart-village-app-app](https://github.com/ikuseiGmbH/smart-village-app-app))
+The main components are 2 building blocks:
+* central server that can receive and send data via an API ([smart-village-app-mainserver](https://github.com/ikuseiGmbH/smart-village-app-mainserver))
+* ReactNative app for iOS and Android to display the data ([Smart-village-app-app](https://github.com/ikuseiGmbH/smart-village-app-app))
 
-Dazu kommen weitere Services als direkte oder indirekte Datenlieferanten:
-* ein CMS, Content Management System, zur direkten Eingabe von Inhalten
-* ein RSS Converter, der einen beliebigen RSS Feed als Datenquelle nimmt und in einen News-Feed für den MainServer übersetzt
-* einen JSON-Api-Server, der eine Alternative zur GraphQl-Api bereitstellt.
-* weitere, speziell zugeschnittene Converter für externe Datenlieferanten
+Additionally, there are other services as direct or indirect data suppliers:
+* a CMS, Content Management System, for direct input of content
+* an RSS Converter, which takes any RSS feed as a data source and translates it into a news feed for the MainServer
+* a JSON-Api-Server, providing an alternative to the GraphQL-Api
+* further, specially tailored converters for external data suppliers
 
 ![Services Schema](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/image.png)
 
-Alle Services haben jeweils ein eigenes Repository:
+Each service has its own repository:
 - [Mobile App](https://github.com/ikuseiGmbH/smart-village-app-app)
 - [Main-Server](https://github.com/ikuseiGmbH/smart-village-app-mainserver)
 - [JSON to GraphQL Converter](https://github.com/ikuseiGmbH/smart-village-app-converter-json2graphql)
@@ -24,7 +24,8 @@ Alle Services haben jeweils ein eigenes Repository:
 - [MAZ Converter](https://github.com/ikuseiGmbH/smart-village-app-maz-converter)
 
 Jeder Service kommuniziert per API mit anderen Diensten oder direkt mit dem MainServer.
-Zur Authentifizierung dient ein Oauth2-Service der im MainServer integriert ist. Applicationen, Benutzeraccounts und Rechte werden dort zentral verwaltet. Ein weiterer Service muss sich zuerst am MainServer registrieren, bevor er die API nutzen kann. [Authentifizierung-einer-Application](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application).
+Each service communicates via API with other services or directly with the MainServer.
+An Oauth2 service integrated into the MainServer is used for authentication. Applications, user accounts, and rights are centrally managed there. Another service must first register with the MainServer before it can use the API. [Authentication-of-an-Application](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application).
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
 
-User Accounts werden von einem Administrator verwaltet, eine Neuanmeldung ist nur über den Administrator möglich.
+User accounts are managed by an administrator, and new registrations are only possible through the administrator.

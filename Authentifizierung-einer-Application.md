@@ -1,71 +1,70 @@
-Jeder Service der mit dem MainAppServer Daten austauschen möchte muss beim MainAppServer als Application registriert sein.
-Ausnahme hiervon ist (vorerst) der JSON2GraphQL Converter. Dieser reicht die Anfragen inklusive der Authentifizierungsheader nur weiter.
+Every service that wants to exchange data with the MainAppServer must be registered as an application with the MainAppServer.
+An exception to this is (for now) the JSON2GraphQL Converter. This service simply forwards requests, including the authentication headers.
 
-## Schritt 1 - Anmeldung am MainAppServer (https://server.bad-belzig.smart-village.app/)
-Neue Zugangsdaten zum MainAppServer werden vergeben über support@smart-village.app.
+## Step 1 - Registering with the MainAppServer (https://server.bad-belzig.smart-village.app/)
+New access credentials for the MainAppServer are issued via `support@smart-village.app` .
 
-Die Zugangsdaten des initialen Admin-Accounts sind in den Credentials verschlüsselt gespeichert.
+The access credentials of the initial admin account are stored encrypted in the credentials.
 
 `rails credentials:edit`
 
-Der Schlüssel für die Credentials befindet sich in 1Password
+The key for the credentials is located in 1Password.
 
-Mit den Userdaten meldet man sich dann unter https://server.bad-belzig.smart-village.app/users/sign_in an
+With the user data, one then logs in at `https://server.bad-belzig.smart-village.app/users/sign_in`
 
-## Schritt 2 - Anlegen einer Application (https://server.bad-belzig.smart-village.app/)
-Auf der Seite https://server.bad-belzig.smart-village.app/oauth/applications sind alle Applikationen für diesen User aufgelistet. Über den Button "New Application" wird eine neue App angelegt.
+## Step 2 - Creating an Application (https://server.bad-belzig.smart-village.app/)
+On the page https://server.bad-belzig.smart-village.app/oauth/applications, all applications for this user are listed. A new app is created via the "New Application" button.
 
-Auszufüllen sind hier der **Name**, der eine eindeutige Bezeichnung der verwendeten App darstellen sollte und **Redirect URI**.
-Redirect URI ist hier die Webadresse auf die bei einer Autorisierung der App weitergeleitet werden soll.
-Im Falle der eigenen Converter ist dies ein Endpunkt unter `oauth/confirm_access`.
-Also Beispielsweise https://tmb.bad-belzig.smart-village.app/oauth/confirm_access
+Fields to be filled in here are the **Name**, which should represent a unique designation of the used app, and the **Redirect URI**.
+The Redirect URI is the web address to which one should be redirected upon authorizing the app.
 
-An diese Adresse wird dann später als URL-Parameter `code` ein OAuth `authorization_code` gesendet.
+In the case of your own converter, this would be an endpoint under `oauth/confirm_access`.
+For example, https://tmb.bad-belzig.smart-village.app/oauth/confirm_access
 
-Nach dem Speichern der Application gelangt man auf eine Detailseite dieser Application. Hier sind 2 Informationen zu finden: **Application UID** und **Secret**
+To this address, an OAuth `authorization_code` will later be sent as a URL parameter `code`.
 
-Diese beiden Werte sind für das Mapping der eigenen Application zum MainServer notwendig und sollten in der eigenen App gespeichert werden. In dem Fall der Smart-Village-Service-Apps werden diese Daten in den Rails Credentials gespeichert `rails credentials:edit --envirnonment production`
+After saving the application, you will be taken to a detail page of this application. Here, two pieces of information are important: **Application UID** and **Secret**
 
-## Schritt 3 - Autorisieren der Application (https://server.bad-belzig.smart-village.app/)
+These two values are necessary for mapping your own application to the MainServer and should be stored in your app. In the case of the Smart-Village-Service-Apps, these data are stored in the Rails Credentials `rails credentials:edit --environment production`
 
-Um eine zuvor angelegte Application freizugeben muss diese autorisiert werden. 
+## Step 3 - Authorizing the Application (https://server.bad-belzig.smart-village.app/)
 
-Voraussetzung hierfür ist, das an der ZielURL ein Service lauscht, der den OAuth Prozess dann fortsetzen kann!
+To approve a previously created application, it must be authorized.
 
-Hierzu geht man auf dem MainServer über die Übersicht aller Applicationen `/oauth/applications` zu der Url einer einzelnen Application (bsp.: https://server.bad-belzig.smart-village.app/oauth/applications/1) und klickt unten auf den Button **Authorize**
+A prerequisite for this is that a service is listening at the target URL, which can then continue the OAuth process!
 
-## Schritt 4 Authorization Code und Speicherung des Refresh Tokens in dem Service
-Aus Schritt 3 folgt, dass ein Request an die zuvor definierte Redirect URI gesendet wird. Dieser Request enthält einen Parameter `code` der OAuth-typisch den `authorization_code` beinhaltet. Bei externen Aplikationen kann dann dieser Code einmalig verwendet werden um sich ein `refresh_token`und ein `access_token` zu laden wie bei einem regulären OAuth Verfahren. 
+For this purpose, on the MainServer, go through the overview of all applications `/oauth/applications` to the URL of an individual application (e.g., https://server.bad-belzig.smart-village.app/oauth/applications/1) and click on the button **Authorize** at the bottom.
 
-Hier wird nun näher beschrieben, wie dieses Verfahren in den Smart-Village-Service-Apps abgebildet ist, und was hierbei eventuell zu beachten ist. Hier am Beispiel des RSS-Importers (https://rss-importer.bad-belzig.smart-village.app/)
+## Step 4 - Authorization Code and Storing the Refresh Token in the Service
 
-In den Service-Rails-Apps gibt es zur Zeit eine einzige Stelle in denen Zugangsdaten gespeichert werden, da bisher jede Service-App nur genau zu einem MainServer kommuniziert. 
+From step 3, it follows that a request is sent to the previously defined Redirect URI. This request contains a parameter `code` which typically includes the `authorization_code`. In external applications, this code can then be used once to obtain a `refresh_token` and an `access_token`, as in a regular OAuth procedure.
 
-Die beim Anlegen der Application erhaltenen Informationen aus Schritt 2 müssen in den Credentials der App gespeichert werden: `rails credentials:edit --envirnonment production`
+Here is described in more detail how this procedure is mapped in the Smart-Village-Service-Apps, and what might need to be considered here. Here using the example of the RSS Importer (https://rss-importer.bad-belzig.smart-village.app/)
 
-hier gibt es 2 Einträge `auth_server[:key]` und `auth_server[:secret]` die entsprechend mit `Application UID` und `Secret` der Main-Server Application gesetzt sein müssen.
+In the service Rails apps, there is currently only one place where access data is stored, as so far each service app communicates with exactly one MainServer.
 
-In den Service-Rails-Apps gibt es zusätzlich einen Controller `oauth_controller` mit einer Action `confirm_access`.
-Dieser ist über die Route "oauth/confirm_access" erreichbar und erwartet entweder einen :get oder einen :post request.
+The information obtained from step 2 when creating the application must be stored in the app's credentials: `rails credentials:edit --environment production`
 
-In diesem Controller wird der Auth-Prozess initial gestartet mit `Authentication.new.load_access_tokens(code: params[:code], grant_type: "authorization_code")`
+There are 2 entries here: `auth_server[:key]` and `auth_server[:secret]` which must be set according to `Application UID` and `Secret` of the Main-Server Application.
 
-In diesem Auth-Prozess wird eine Anfrage an den AuthServer gesendet. Die URL des Auth-Servers ist ebefalls konfiguriert in den Credentials `rails credentials:edit --envirnonment production` und sollte auf "https://server.bad-belzig.smart-village.app/" gesetzt sein.
+In the service Rails apps, there is also a controller `oauth_controller` with an action `confirm_access`.
+This can be accessed via the route "oauth/confirm_access" and expects either a :get or a :post request.
 
+In this controller, the auth process is initially started with `Authentication.new.load_access_tokens(code: params[:code], grant_type: "authorization_code")`.
 
-## Schritt 5 Lade Access Token und laden des DataProvider
+In this auth process, a request is sent to the AuthServer. The URL of the Auth-Server is also configured in the credentials `rails credentials:edit --environment production` and should be set to "https://server.bad-belzig.smart-village.app/".
 
-Durch das Starten des Auth-Prozesses in Schritt 4 mit `Authentication.new.load_access_tokens()` wird ein `access_token` und ein `refresh_token` vom Auth-Server geladen. Der `refresh_token` wird immer zuerst verwendet um sich wieder einen frischen `access_token` vom Server zu laden. Der eigentliche Request an den Server erfolgt anschließend immer mit dem `access_token` der eine Gültigkeit von ca. 10 Minuten besitzt.
+## Step 5 - Load Access Token and Load the DataProvider
 
-Die Hilfsmethode `Authentication.new.access_token` übernimmt diese Funktion und liefert immer einen gültigen `access_token` zurück.
+By starting the auth process in step 4 with `Authentication.new.load_access_tokens()`, an `access_token` and a `refresh_token` are obtained from the Auth-Server. The `refresh_token` is always used first to get a fresh `access_token` from the server. The actual request to the server is then always done with the `access_token`, which has a validity of about 10 minutes.
 
-Zusätzlich zu dem AuthHeader soll bei jeder Übermittlung an den MainServer ein DataProvider mitgesendet werden.
-Die Daten dazu werden im MainServer verwaltet und können über den Endpunkt "/data_provider" abgerufen werden.
-Ein Muster dafür ist hier zu finden: `Importer.new.load_user_data`
+The helper method `Authentication.new.access_token` takes over this function and always returns a valid `access_token`
 
-## Schritt 6 Sende eine Anfrage an MainAppServer mit DataProvider (oder JSON2GraphQL Converter)
+In addition to the AuthHeader, a DataProvider should be sent with each transmission to the MainServer. The data for this is managed on the MainServer and can be retrieved via the endpoint "/data_provider". An example for this can be found here: `Importer.new.load_user_data`
 
-Anschließend können die Daten an den MainServer gesendet werden. Ein Muster hierzu ist hier zu sehen: `Importer.new.send_json_to_server`
+## Step 6 - Sending a Request to the MainAppServer with DataProvider (or JSON2GraphQL Converter)
 
-## Wiederholung der Schritte 5 und 6 gemäß Oauth2 Spezifikation
-Um weitere Daten an den Server zu schicken müssen nun lediglich die Schritte 5 und 6 in der App wiederholt werden
+Subsequently, the data can be sent to the MainServer. An example of this can be seen here: `Importer.new.send_json_to_server`
+
+## Repeating Steps 5 and 6 According to OAuth2 Specification
+To send further data to the server, now only steps 5 and 6 need to be repeated in the app.

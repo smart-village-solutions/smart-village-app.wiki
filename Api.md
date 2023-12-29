@@ -1,10 +1,9 @@
-Die Zentrale APi ist ein [GraphQL-Server](https://graphql.org). Über diese APi werden einerseits die Daten für die iOS/Android App zu Verfügung gestellt, andererseits aber auch die eingehenden Daten über `Mutations` verarbeitet ([QraphQL Hilfe](https://graphql.org/learn/)).
+The Central API is a [GraphQL-Server](https://graphql.org). This API not only delivers data for the iOS/Android app but also processes incoming data via `Mutations` ([(GraphQL Help](https://graphql.org/learn/)).
 
-In der hier laufenden Installation für Bad-Belzig ist der GraphQl Server beispielsweise erreichbar unter `https://server.bad-belzig.smart-village.app/graphql`
-
+For example, in the ongoing installation for Bad Belzig, the GraphQL server is accessible at `https://server.bad-belzig.smart-village.app/graphql`.
 ![GraphQL Call](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/grqphql.png)
 
-Das GraphQL Schema ist hier zu finden:
+The GraphQL Schema can be found here:
 - https://server.bad-belzig.smart-village.app/schema.json
 - https://server.bad-belzig.smart-village.app/schema.graphql
 

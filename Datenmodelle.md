@@ -1,20 +1,20 @@
-Übersicht zu den vorhandenen Datenmodellen
+Overview of Existing Data Models
 
-## Nachrichten/Meldungen
-## Veranstaltungen
-## Orte/Firmen
-## Touren
+## News/Announcements
+## Events
+## Places/Companies
+## Tours
 
-## Stellenanzeigen/Jobs
+## Job Listings/Jobs
 
 ```
 mutation{
   createGenericItem(
-    title: // Bezeichnung des Jobs
+    title: // Job title
     genericType: "Job"
     externalId: String 
     payload: {
-      employmentType: String // Art der Anstellung, z.B. Vollzeit, Teilzeit, Remote, Ausbildung
+      employmentType: String // Type of employment, e.g., Full-time, Part-time, Remote, Apprenticeship
     }
     contacts: [{
       id: ID
@@ -29,27 +29,27 @@ mutation{
       }
     }]
     contentBlocks: [
-      body: String // Text der Stellenanzeige in HTML
+      body: String // Job advertisement text in HTML
     ]
     mediaContents: [{
       captionText: // Alt-Text
       contentType: "image"
       copyright: String
       sourceURL: [
-        url: String // Pfad des Bildes
+        url: String // Path of the image
       },{
       captionText: // Alt-Text
       contentType: "logo"
       copyright: String
       sourceURL: [
-        url: String // Pfad des Bildes
+        url: String // Path of the image
       }]
     ]
     dates: [
-      dateEnd: String // Ablaufdatum der Anzeige im Format "dd.mm.JJJJ", Pflicht     
+      dateEnd: String // Expiry date of the ad in the format "dd.mm.YYYY", mandatory     
     ]
-    publicationDate: String // VÖ-Datum der Anzeige im Format "dd.mm.JJJJ", Pflicht, Default ist = CreatedAt
-    companies [{ // im CMS nur einmal
+    publicationDate: String //  Release date of the ad in the format "dd.mm.YYYY", mandatory, default is = CreatedAt
+    companies [{ // only once in the CMS
       name: String
       address: {
         street: String
@@ -126,16 +126,16 @@ mutation{
 }
 ```
 
-## (Werbliche) Angebote
+## (Commercial) Offers
 
 ```
 mutation{
   createGenericItem(
-    title: // Bezeichnung des Angebots
+    title: // Title of the offer
     genericType: "Offer"
     externalId: String 
     contentBlocks: [
-      body: String // Text der Anzeige in HTML
+      body: String // Text of the ad in HTML
     ]
     mediaContents: [{
       captionText: // Alt-Text
@@ -148,14 +148,14 @@ mutation{
       contentType: "logo"
       copyright: String
       sourceURL: [
-        url: String // Pfad des Bildes
+        url: String // Path of the image
       }]
     ]
     dates: [
-      dateEnd: String // Ablaufdatum der Anzeige im Format "dd.mm.JJJJ", Pflicht     
+      dateEnd: String // Expiry date of the ad in the format "dd.mm.YYYY", mandatory     
     ]
-    publicationDate: String // VÖ-Datum der Anzeige im Format "dd.mm.JJJJ", Pflicht, Default ist = CreatedAt
-    companies [{ // im CMS nur einmal
+    publicationDate: String // Release date of the ad in the format "dd.mm.YYYY", mandatory, default is = CreatedAt 
+    companies [{ // only once in the CMS
       name: String
       address: {
         street: String
@@ -221,13 +221,13 @@ mutation{
 }
 ```
 
-## Baustellen
+## Construction Sites
 
 
 ```
 mutation{
   createGenericItem(
-    title: // Bezeichnung der Baustelle
+    title: // Name of the construction site
     genericType: "ConstructionSite"
     externalId: String 
     categories: [category]
@@ -243,12 +243,12 @@ mutation{
       contentType: "image"
       copyright: String
       sourceURL: [
-        url: String // Pfad des Bildes
+        url: String // Path of the image
       }]
     }]
     dates: [
-      dateStart: String // Startdatum der Baustelle im Format "dd.mm.JJJJ HH:mm:ss", Pflicht
-      dateEnd: String // Ablaufdatum der Baustelle im Format "dd.mm.JJJJ HH:mm:ss", Pflicht     
+      dateStart: String // Start date of the construction site in the format "dd.mm.YYYY HH:mm:ss", mandatory
+      dateEnd: String // End date of the construction site in the format "dd.mm.YYYY HH:mm:ss", mandatory
     ]
     addresses: {
       street: String
@@ -270,10 +270,9 @@ mutation{
 }
 ```
 
-## Gastro-Angebote
+## Gastronomy Offers
 
 // TODO: Nachtragen
 
-## Statische Seiten
-## Service-Links
-
+## Static Pages
+## Service Links

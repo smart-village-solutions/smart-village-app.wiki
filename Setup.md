@@ -1,11 +1,9 @@
-Jeder (Micro-)Service besitzt seinen eigenen Tech-Stack. Daher ist in jedem Repository ein Dockerfile (mit [Docker Compose](https://docs.docker.com/compose/)) welches alle notwendigen Abhängigkeiten zur Verfügung stellen sollte.
+Every (Micro-)Service has its own tech stack. Therefore, in each repository, there is a Dockerfile (with [Docker Compose](https://docs.docker.com/compose/)) which should provide all necessary dependencies.
 
-Die einzelnen Service bestehen aus kleinen API-Only `RubyOnRails` Apps. Diese können alternativ auch klassisch mit `bundle install` und `rails s` gestartet werden.
+The individual services consist of small API-Only `RubyOnRails` Apps. These can alternatively be started classically with `bundle install` and `rails s`.
 
-Der MainServer verwendet als Datenbank Basis eine `Mysql` Datenbank. Die restlichen Services basieren auf einer `Postgres` Datenbank.
+The MainServer uses a `Mysql` database as its database base. The remaining services are based on a `Postgres` database.
 
-In jedem Service gibt es im Verzeichnis `/config` verschlüsselte `credentials.yml.enc`.
-Beispielinhalte dazu sind in der `/config/credentials.yml.tmpl` zu finden.
+In each service, there is an encrypted `credentials.yml.enc` in the `/config directory`. Example contents for this can be found in the `/config/credentials.yml.tmpl`.
 
-Mit `rails credentials:edit` können diese Dateien bearbeitet werden, den passenden `/config/master.key` vorrausgesetzt.
-
+With `rails credentials:edit`, these files can be edited, provided the appropriate `/config/master.key`.
