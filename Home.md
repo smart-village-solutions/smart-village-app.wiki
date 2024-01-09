@@ -23,7 +23,6 @@ Each service has its own repository:
 - [RSS-Importer](https://github.com/ikuseiGmbH/smart-village-app-rss-importer)
 - [MAZ Converter](https://github.com/ikuseiGmbH/smart-village-app-maz-converter)
 
-Jeder Service kommuniziert per API mit anderen Diensten oder direkt mit dem MainServer.
 Each service communicates via API with other services or directly with the MainServer.
 An Oauth2 service integrated into the MainServer is used for authentication. Applications, user accounts, and rights are centrally managed there. Another service must first register with the MainServer before it can use the API. [Authentication-of-an-Application](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application).
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
